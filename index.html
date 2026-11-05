@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="iTradeHub – Buy and sell second-hand items locally in South Africa. Safe, free, and fast.">
+  <title>iTradeHub – Buy &amp; Sell Locally</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<!-- ── Navbar ────────────────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="logo" href="#" onclick="showPage('home'); return false;">
+      <span>i</span><span class="logo-dot">Trade</span>Hub
+    </a>
+
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home');     return false;">Home</a>
+      <a href="#" onclick="showPage('products'); return false;">Browse</a>
+
+      <a href="#" id="sellLink"      onclick="showPage('sell'); return false;"                                                             style="display:none">+ Sell Item</a>
+      <a href="#" id="dashboardLink" onclick="showPage('dashboard'); loadDashboard(); return false;"                                       style="display:none">My Account</a>
+      <a href="#" id="adminLink"     onclick="showPage('admin'); loadAdminStats(); switchAdminTab('pending'); return false;"               style="display:none">⚙ Admin</a>
+
+      <a href="#" id="loginBtn"    onclick="showPage('login');    return false;">Log in</a>
+      <a href="#" id="registerBtn" onclick="showPage('register'); return false;">Register</a>
+      <a href="#" id="logoutBtn"   onclick="logout(); return false;" style="display:none">Log out</a>
+
+      <span id="userInfo" class="nav-user" style="display:none"></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Pages ─────────────────────────────────────────────────────────────── -->
+<div class="container">
+
+  <!-- Home -->
+  <div id="homePage" class="page">
+    <div class="hero">
+      <h1>Buy &amp; sell second-hand,<br>the smart way.</h1>
+      <p>iTradeHub connects South African buyers and sellers directly — no middlemen, no markup.</p>
+      <div class="hero-btns">
+        <button class="btn btn-white"  onclick="showPage('products')">Browse Listings</button>
+        <button class="btn btn-ghost"  style="color:#fff;border-color:rgba(255,255,255,.55)" onclick="showPage('register')">Start Selling Free</button>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>Safe Trading</h3>
+        <p>Every listing is reviewed before going live — no scams, no junk.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💸</div>
+        <h3>Zero Fees</h3>
+        <p>No commission, no hidden costs. Sellers keep 100% of the sale price.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🚀</div>
+        <h3>List in Minutes</h3>
+        <p>Photo, price, done. Your listing is live once reviewed — usually same day.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🤝</div>
+        <h3>Real People</h3>
+        <p>Deal directly with buyers and sellers — no bots, no scripts.</p>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>Latest Listings</h2>
+      <button class="btn btn-ghost btn-sm" onclick="showPage('products')">View all →</button>
+    </div>
+    <div id="homeProductsList" class="products-grid"></div>
+  </div>
+
+  <!-- Browse / Products -->
+  <div id="productsPage" class="page">
+    <div class="section-header">
+      <h2>All Listings</h2>
+    </div>
+    <div class="filters">
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+        <option value="Books">Books</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Furniture">Furniture</option>
+        <option value="Sports">Sports</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Search listings…" autocomplete="off">
+    </div>
+    <div id="productsList" class="products-grid"></div>
+  </div>
+
+  <!-- Sell -->
+  <div id="sellPage" class="page">
+    <div class="sell-card">
+      <h2>List an item for sale</h2>
+      <p>Your listing goes live after a quick admin review — usually within 24 hours.</p>
+
+      <form id="sellForm" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="productTitle">Title</label>
+          <input type="text" id="productTitle" class="form-control" placeholder="e.g. iPhone 13, barely used" required maxlength="200">
+        </div>
+        <div class="form-group">
+          <label for="productDesc">Description</label>
+          <textarea id="productDesc" class="form-control" rows="4" placeholder="Condition, age, what's included, contact preference…" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="productPrice">Price (R)</label>
+          <input type="number" id="productPrice" class="form-control" step="0.01" min="1" max="9999999" placeholder="e.g. 350.00" required>
+        </div>
+        <div class="form-group">
+          <label for="productCategory">Category</label>
+          <select id="productCategory" class="form-control" required>
+            <option value="" disabled selected>Choose a category…</option>
+            <option value="Books">Books</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Sports">Sports</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="productImage">Photo <small style="color:var(--ink-soft);font-weight:400">(JPG, PNG, max 5 MB — optional)</small></label>
+          <input type="file" id="productImage" class="form-control" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Submit Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboardPage" class="page">
+    <div class="section-header">
+      <h2>My Account</h2>
+      <button class="btn btn-primary btn-sm" onclick="showPage('sell')">+ Sell Item</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-listings" onclick="switchTab('listings')">My Listings</button>
+      <button class="tab-btn"        id="tab-orders"   onclick="switchTab('orders')">My Purchases</button>
+    </div>
+
+    <div id="panel-listings" class="tab-panel">
+      <div id="myListingsList"></div>
+    </div>
+    <div id="panel-orders" class="tab-panel hidden">
+      <div id="myOrdersList"></div>
+    </div>
+  </div>
+
+  <!-- Login -->
+  <div id="loginPage" class="page">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p>Log in to buy, sell, and manage your listings.</p>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Log in</button>
+        </form>
+        <p class="auth-footer">New here? <a href="#" onclick="showPage('register'); return false;">Create an account</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register -->
+  <div id="registerPage" class="page">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h2>Create your account</h2>
+        <p>Free forever. No credit card needed.</p>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="regUsername">Username</label>
+            <input type="text" id="regUsername" class="form-control" placeholder="e.g. jabulani42" required minlength="3" maxlength="50" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password <small style="color:var(--ink-soft);font-weight:400">(min. 6 characters)</small></label>
+            <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+        <p class="auth-footer">Already have an account? <a href="#" onclick="showPage('login'); return false;">Log in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminPage" class="page">
+    <div class="section-header">
+      <h2>⚙ Admin Panel</h2>
+    </div>
+
+    <div class="admin-grid">
+      <div class="stat-card"><div class="stat-num" id="stat-users">—</div><div class="stat-label">Users</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-products">—</div><div class="stat-label">Products</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-orders">—</div><div class="stat-label">Orders</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-pending">—</div><div class="stat-label">Pending</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn admin-tab-btn active" id="atab-pending" onclick="switchAdminTab('pending')">Pending Listings</button>
+      <button class="tab-btn admin-tab-btn"        id="atab-users"   onclick="switchAdminTab('users')">All Users</button>
+    </div>
+
+    <div id="apanel-pending" class="admin-tab-panel" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Title &amp; Preview</th><th>Seller</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead>
+        <tbody id="adminPendingList"><tr><td colspan="5" style="padding:1rem;color:var(--ink-soft)">Loading…</td></tr></tbody>
+      </table>
+    </div>
+
+    <div id="apanel-users" class="admin-tab-panel hidden" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+        <tbody id="adminUsersList"><tr><td colspan="5" style="padding:1rem;color:var(--ink-soft)">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /.container -->
+
+<footer>
+  © 2026 iTradeHub &nbsp;·&nbsp; Connecting South African buyers &amp; sellers
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
